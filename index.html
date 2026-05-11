@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrestigeEstates — Luxury Real Estate</title>
+  <meta name="description" content="Discover exceptional luxury properties in the most coveted locations. Filter, explore, and find your dream home." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- WISHLIST DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeWishlist()"></div>
+  <aside class="wishlist-drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3>Saved Properties</h3>
+      <button onclick="closeWishlist()" class="drawer-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistBody">
+      <div class="drawer-empty" id="drawerEmpty">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <p>No saved properties yet</p>
+        <span>Tap the heart on any property to save it here</span>
+      </div>
+      <div id="wishlistItems"></div>
+    </div>
+  </aside>
+
+  <!-- PROPERTY MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="property-modal" id="propertyModal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-gallery" id="modalGallery"></div>
+      <div class="modal-info" id="modalInfo"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="logo">Prestige<span class="text-gold">Estates</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#properties" class="nav-link">Properties</a>
+        <a href="#neighborhoods" class="nav-link">Neighborhoods</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="wishlist-nav-btn" id="wishlistBtn" onclick="openWishlist()" aria-label="Saved properties">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="wishlist-badge" id="wishlistBadge" style="display:none">0</span>
+        </button>
+        <button class="dark-toggle" id="darkToggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <span class="sun-icon">☀️</span>
+              <span class="moon-icon">🌙</span>
+            </span>
+          </span>
+        </button>
+        <a href="tel:+1234567890" class="nav-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (123) 456-7890
+        </a>
+        <a href="#contact" class="btn btn-gold">Schedule Tour</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span class="hamburger" id="hamburgerIcon"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" class="mobile-link" onclick="closeMenu()">Home</a>
+      <a href="#properties" class="mobile-link" onclick="closeMenu()">Properties</a>
+      <a href="#neighborhoods" class="mobile-link" onclick="closeMenu()">Neighborhoods</a>
+      <a href="#calculator" class="mobile-link" onclick="closeMenu()">Calculator</a>
+      <a href="#about" class="mobile-link" onclick="closeMenu()">About</a>
+      <a href="#contact" class="mobile-link" onclick="closeMenu()">Contact</a>
+      <a href="#contact" class="btn btn-gold btn-full" onclick="closeMenu()">Schedule Tour</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg">
+      <img src="images/hero-property.jpg" alt="Luxury mansion at sunset" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content container">
+      <p class="hero-subtitle animate-on-scroll">✦ Luxury Real Estate</p>
+      <h1 class="hero-title animate-on-scroll delay-1">Find Your Dream <em class="text-gold">Residence</em></h1>
+      <p class="hero-desc animate-on-scroll delay-2">Discover exceptional properties in the most coveted locations. Our curated collection of luxury homes awaits your exploration.</p>
+      <div class="search-bar animate-on-scroll delay-3">
+        <div class="search-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input type="text" id="searchInput" placeholder="City, neighborhood, or property name" />
+        </div>
+        <div class="search-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <select id="typeFilter">
+            <option value="">Property Type</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
+            <option value="Penthouse">Penthouse</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <select id="priceFilter">
+            <option value="">Price Range</option>
+            <option value="0-3000000">Under $3M</option>
+            <option value="3000000-6000000">$3M – $6M</option>
+            <option value="6000000-99000000">$6M+</option>
+          </select>
+        </div>
+        <button class="btn btn-gold search-btn" onclick="applyFilters()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Search
+        </button>
+      </div>
+      <div class="hero-badges animate-on-scroll delay-4">
+        <span class="hero-badge">✓ No Hidden Fees</span>
+        <span class="hero-badge">✓ Expert Agents</span>
+        <span class="hero-badge">✓ Virtual Tours Available</span>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <p class="stat-value" data-target="2500">0</p><p class="stat-suffix">+</p>
+        <p class="stat-label">Properties Sold</p>
+      </div>
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <p class="stat-value" data-target="1800">0</p><p class="stat-suffix">+</p>
+        <p class="stat-label">Happy Clients</p>
+      </div>
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p class="stat-value" data-target="50">0</p><p class="stat-suffix">+</p>
+        <p class="stat-label">Neighborhoods</p>
+      </div>
+      <div class="stat-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-icon"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <p class="stat-value" data-target="15">0</p><p class="stat-suffix">+</p>
+        <p class="stat-label">Years Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROPERTIES -->
+  <section id="properties" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle animate-on-scroll">Our Portfolio</p>
+        <h2 class="section-title animate-on-scroll delay-1">Featured Properties</h2>
+        <p class="section-desc animate-on-scroll delay-2">Hand-picked luxury listings from our exclusive collection of premium homes.</p>
+      </div>
+      <div class="filter-bar animate-on-scroll delay-3">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all" onclick="filterByTag(this,'all')">All</button>
+          <button class="filter-tab" data-filter="Featured" onclick="filterByTag(this,'Featured')">Featured</button>
+          <button class="filter-tab" data-filter="New Listing" onclick="filterByTag(this,'New Listing')">New</button>
+          <button class="filter-tab" data-filter="Exclusive" onclick="filterByTag(this,'Exclusive')">Exclusive</button>
+          <button class="filter-tab" data-filter="Reduced" onclick="filterByTag(this,'Reduced')">Reduced</button>
+        </div>
+        <div class="sort-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="9" y2="18"/></svg>
+          <select id="sortSelect" onchange="sortProperties(this.value)">
+            <option value="">Sort By</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="beds-desc">Most Bedrooms</option>
+            <option value="sqft-desc">Largest</option>
+          </select>
+        </div>
+      </div>
+      <div class="properties-grid" id="propertiesGrid"></div>
+      <div class="no-results" id="noResults" style="display:none">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <p>No properties match your filters</p>
+        <button class="btn btn-gold" onclick="resetFilters()">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEIGHBORHOODS -->
+  <section id="neighborhoods" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle animate-on-scroll">Explore</p>
+        <h2 class="section-title animate-on-scroll delay-1">Popular Neighborhoods</h2>
+        <p class="section-desc animate-on-scroll delay-2">Discover the most sought-after communities with unique character and lifestyle.</p>
+      </div>
+      <div class="neighborhoods-grid" id="neighborhoodsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MORTGAGE CALCULATOR -->
+  <section id="calculator" class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle animate-on-scroll">Plan Ahead</p>
+        <h2 class="section-title animate-on-scroll delay-1">Mortgage Calculator</h2>
+        <p class="section-desc animate-on-scroll delay-2">Estimate your monthly payments and plan your purchase with confidence.</p>
+      </div>
+      <div class="calculator-card animate-on-scroll delay-3">
+        <div class="calc-inputs">
+          <div class="calc-group">
+            <label>Home Price</label>
+            <div class="calc-input-wrap">
+              <span class="calc-prefix">$</span>
+              <input type="number" id="homePrice" value="1500000" min="100000" max="20000000" step="50000" oninput="calcMortgage()" />
+            </div>
+          </div>
+          <div class="calc-group">
+            <label>Down Payment — <span id="downPct">20</span>%</label>
+            <input type="range" id="downPayment" min="5" max="50" value="20" oninput="updateDown();calcMortgage()" class="slider" />
+            <div class="range-labels"><span>5%</span><span>50%</span></div>
+          </div>
+          <div class="calc-group">
+            <label>Interest Rate — <span id="ratePct">6.5</span>%</label>
+            <input type="range" id="interestRate" min="1" max="15" step="0.1" value="6.5" oninput="updateRate();calcMortgage()" class="slider" />
+            <div class="range-labels"><span>1%</span><span>15%</span></div>
+          </div>
+          <div class="calc-group">
+            <label>Loan Term</label>
+            <div class="term-tabs">
+              <button class="term-tab active" data-years="30" onclick="setTerm(this)">30 yrs</button>
+              <button class="term-tab" data-years="20" onclick="setTerm(this)">20 yrs</button>
+              <button class="term-tab" data-years="15" onclick="setTerm(this)">15 yrs</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-donut-wrap">
+            <canvas id="calcDonut" width="150" height="150"></canvas>
+          </div>
+          <div class="calc-monthly">
+            <p class="calc-monthly-label">Monthly Payment</p>
+            <p class="calc-monthly-value" id="monthlyPayment">$—</p>
+          </div>
+          <div class="calc-breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-dot" style="background:#c5943a"></span>
+              <span>Principal & Interest</span>
+              <span class="breakdown-val" id="piVal">—</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-dot" style="background:#5b82c5"></span>
+              <span>Est. Property Tax</span>
+              <span class="breakdown-val" id="taxVal">—</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-dot" style="background:#6ec8a0"></span>
+              <span>Est. Insurance</span>
+              <span class="breakdown-val" id="insVal">—</span>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-gold btn-full" style="margin-top:20px">Get Pre-Approved →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle animate-on-scroll">Testimonials</p>
+        <h2 class="section-title animate-on-scroll delay-1">What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow cta-glow-1"></div>
+    <div class="cta-glow cta-glow-2"></div>
+    <div class="container cta-content">
+      <p class="section-subtitle animate-on-scroll">Get Started</p>
+      <h2 class="cta-title animate-on-scroll delay-1">Ready to Find Your <em class="text-gold">Perfect Home</em>?</h2>
+      <p class="cta-desc animate-on-scroll delay-2">Let our expert team guide you through every step of the journey.</p>
+      <div class="cta-buttons animate-on-scroll delay-3">
+        <a href="#contact" class="btn btn-gold btn-lg">Schedule a Consultation →</a>
+        <a href="#properties" class="btn btn-outline-light btn-lg">Browse Properties</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-subtitle animate-on-scroll">Get In Touch</p>
+        <h2 class="section-title animate-on-scroll delay-1">Schedule a Tour</h2>
+        <p class="section-desc animate-on-scroll delay-2">Fill out the form and one of our agents will reach you within 24 hours.</p>
+      </div>
+      <div class="contact-grid animate-on-scroll delay-3">
+        <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="femail">Email Address</label>
+            <input type="email" id="femail" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="finterest">I'm Interested In</label>
+            <select id="finterest">
+              <option value="">Select...</option>
+              <option>Buying a Property</option>
+              <option>Renting a Property</option>
+              <option>Selling My Property</option>
+              <option>Investment Advice</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fmessage">Message</label>
+            <textarea id="fmessage" rows="4" placeholder="Tell us what you're looking for..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full btn-lg" id="submitBtn">
+            <span id="submitText">Send Message</span>
+            <span id="submitSpinner" class="spinner" style="display:none"></span>
+          </button>
+        </form>
+        <div class="contact-side">
+          <div class="contact-info-card">
+            <div class="info-item">
+              <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><p class="info-label">Our Office</p><p class="info-value">123 Luxury Lane, Suite 100<br>New York, NY 10001</p></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+              <div><p class="info-label">Phone</p><a href="tel:+1234567890" class="info-value info-link">(123) 456-7890</a></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div><p class="info-label">Email</p><a href="mailto:info@prestigeestates.com" class="info-value info-link">info@prestigeestates.com</a></div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div><p class="info-label">Working Hours</p><p class="info-value">Mon–Sat: 9AM – 7PM<br>Sunday: By Appointment</p></div>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <div class="map-pin"><svg width="32" height="32" viewBox="0 0 24 24" fill="var(--gold)" stroke="var(--gold-dark)" stroke-width="1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="white"/></svg></div>
+            <p>123 Luxury Lane, New York, NY</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="logo">Prestige<span class="text-gold">Estates</span></h3>
+          <p class="footer-text">Luxury real estate redefined. We connect discerning buyers with exceptional properties across the nation.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#">Properties for Sale</a></li>
+            <li><a href="#">Properties for Rent</a></li>
+            <li><a href="#">New Developments</a></li>
+            <li><a href="#">Market Reports</a></li>
+            <li><a href="#calculator">Mortgage Calculator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Team</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="footer-text" style="margin-bottom:16px">Get the latest listings and market insights delivered to your inbox.</p>
+          <form class="newsletter-form" id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="Your email address" required />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 PrestigeEstates. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
